@@ -465,6 +465,134 @@
           "XD": "Mixed Doubles"
         }
       }
+    },
+    "pampanga-interclub-2026": {
+      "type": "team",
+      "title": "Pampanga Pickleball Club Inter-Club Tournament Year-End 2026",
+      "attendance": "desks",
+      "scoreEntry": "links",
+      "scoring": {
+        "to": 11,
+        "winBy": 1,
+        "podiumWinBy": 2
+      },
+      "pointMeasure": "differential",
+      "round2": {
+        "1": [
+          "A",
+          "B",
+          "C"
+        ],
+        "2": [
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "3": [
+          "H",
+          "I",
+          "J",
+          "K"
+        ],
+        "4": [
+          "L",
+          "M",
+          "N"
+        ]
+      },
+      "divisions": {
+        "Select": "#3E5C76",
+        "Prime": "#8E3B46"
+      },
+      "days": {
+        "pampanga-interclub-day1": {
+          "label": "Dec 5 · Choice",
+          "date": "2026-12-05",
+          "isLive": "auto",
+          "facilities": [
+            {
+              "name": "Pampanga Pickleball Center",
+              "sheetId": "1EBhCajYPS_UF0FnKv7es38gWLMlSrQiBPmAf6f1VpXc"
+            }
+          ]
+        },
+        "pampanga-interclub-day2": {
+          "label": "Dec 6 · Select and Prime",
+          "date": "2026-12-06",
+          "isLive": "auto",
+          "facilities": [
+            {
+              "name": "Pampanga Pickleball Center",
+              "sheetId": "1Mpp6yGQqaKjziVE84SXvrWqhEA_ge5Pdm8q_MFFNYaA"
+            }
+          ]
+        }
+      },
+      "display": {
+        "pairs": {
+          "1": {
+            "full": "Women's Doubles",
+            "short": "WD"
+          },
+          "2": {
+            "full": "Men's Doubles",
+            "short": "MD"
+          },
+          "3": {
+            "full": "Mixed Doubles",
+            "short": "XD"
+          }
+        },
+        "seedLabels": {
+          "RR2-A": "Winner of A",
+          "RR2-B": "Winner of B",
+          "RR2-C": "Winner of C",
+          "RR2-D": "Winner of D",
+          "RR2-E": "Winner of E",
+          "RR2-F": "Winner of F",
+          "RR2-G": "Winner of G",
+          "RR2-H": "Winner of H",
+          "RR2-I": "Winner of I",
+          "RR2-J": "Winner of J",
+          "RR2-K": "Winner of K",
+          "RR2-L": "Winner of L",
+          "RR2-M": "Winner of M",
+          "RR2-N": "Winner of N",
+          "SF-1": "Winner of Bracket 1",
+          "SF-2": "Winner of Bracket 2",
+          "SF-3": "Winner of Bracket 3",
+          "SF-4": "Winner of Bracket 4",
+          "QF-1A": "1st of A",
+          "QF-2D": "2nd of D",
+          "QF-1B": "1st of B",
+          "QF-2C": "2nd of C",
+          "QF-1C": "1st of C",
+          "QF-2B": "2nd of B",
+          "QF-1D": "1st of D",
+          "QF-2A": "2nd of A",
+          "SF-S1": "Winner of QF1",
+          "SF-S2": "Winner of QF2",
+          "SF-S3": "Winner of QF3",
+          "SF-S4": "Winner of QF4",
+          "SF-P1": "Seed 1",
+          "SF-P2": "Seed 2",
+          "SF-P3": "Seed 3",
+          "SF-P4": "Seed 4",
+          "Fi-1": "Winner of SF1",
+          "Fi-2": "Winner of SF2",
+          "Br-1": "Loser of SF1",
+          "Br-2": "Loser of SF2",
+          "Fi-S1": "Winner of SF1",
+          "Fi-S2": "Winner of SF2",
+          "Br-S1": "Loser of SF1",
+          "Br-S2": "Loser of SF2",
+          "Fi-P1": "Winner of SF1",
+          "Fi-P2": "Winner of SF2",
+          "Br-P1": "Loser of SF1",
+          "Br-P2": "Loser of SF2"
+        }
+      }
     }
   }
 }

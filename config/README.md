@@ -164,6 +164,34 @@ This file documents the schema itself.
   head-to-head straight to **Tied**, skipping the head-to-head quotient. Any other
   value, or none, keeps the quotient. The Hub and Control Center read it;
   `sage-tools-api` does not.
+- `events.<event-key>.pointMeasure` — optional, team events only:
+  `"differential"` (points for minus points against) or `"quotient"` (points for
+  ÷ points against, the default). It picks which of the two the public pages
+  show beside PF and PA, and which a ranking uses where it compares points;
+  Control Center shows both. Without it an event keeps the quotient. The
+  Pampanga Inter-Club sets `"differential"`
+  (`sage-docs/docs/specs/.../pampanga-interclub-year-end-2026-spec.md` §5.4).
+  `sage-tools-api` does not read it.
+- `events.<event-key>.round2` — optional, team events only: a second round
+  robin fed by the first round's bracket winners. Keyed by the Round 2 bracket's
+  number, each value the Round 1 brackets whose winners play in it:
+  `{ "1": ["A", "B", "C"], "2": ["D", "E", "F", "G"] }`. A match whose side is a
+  Round 2 slot (`RR2-A`, or `RR2-A3` once a team is typed in) belongs to the
+  Round 2 bracket that lists its slot's letter (or its typed team's Round 1
+  bracket). The schedule board colours it by that bracket (`R2-<n>` in its
+  `CAT_META`). Anything malformed is ignored with a console warning on the page.
+  `sage-tools-api` does not read it.
+- `events.<event-key>.divisions` — optional, team events only: a colour per
+  division, `{ "<division>": "<hex colour>" }`, keyed by the `division` column
+  of `STANDINGSCSV` (`"Select": "#3E5C76"`). A match of a listed division
+  carries a stripe of that colour down its left edge and a chip with the
+  division's name on the schedule board, on screen and in print; a division the
+  map lacks gets neither. A placeholder side takes its division from its slot
+  (a slot naming a bracket, `QF-1A`, takes that bracket's teams' division; a
+  slot starting with a division's initial, `SF-S1`, takes that division; on a
+  day with one division, every side has it). Only `#RGB` and `#RRGGBB` values
+  are used. Not to be confused with `display.divisions`, a standard event's
+  division labels. `sage-tools-api` does not read it.
 - `events.<event-key>.teamScoring` — optional, team events only: `"points"`
   (the default) or `"games"`. `"points"` decides a matchup on total points and
   ranks a bracket on points scored. `"games"` decides a matchup on matches won,
