@@ -533,7 +533,8 @@
             }
           ],
           "walls": {
-            "standingsSelect": "playoffs"
+            "standingsSelect": "playoffs",
+            "standingsPrime": "playoffs"
           }
         }
       },
