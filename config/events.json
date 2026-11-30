@@ -534,7 +534,8 @@
           ],
           "walls": {
             "standingsSelect": "auto",
-            "standingsPrime": "auto"
+            "standingsPrime": "auto",
+            "schedule": "0925"
           }
         }
       },
