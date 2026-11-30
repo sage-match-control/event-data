@@ -518,7 +518,8 @@
             }
           ],
           "walls": {
-            "standings": "round1"
+            "standings": "round1",
+            "schedule": "1745"
           }
         },
         "pampanga-interclub-day2": {
