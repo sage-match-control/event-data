@@ -516,7 +516,10 @@
               "name": "Pampanga Pickleball Center",
               "sheetId": "1EBhCajYPS_UF0FnKv7es38gWLMlSrQiBPmAf6f1VpXc"
             }
-          ]
+          ],
+          "walls": {
+            "standings": "round1"
+          }
         },
         "pampanga-interclub-day2": {
           "label": "Dec 6 · Select and Prime",
