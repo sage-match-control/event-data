@@ -172,6 +172,15 @@ This file documents the schema itself.
   Pampanga Inter-Club sets `"differential"`
   (`sage-docs/docs/specs/.../pampanga-interclub-year-end-2026-spec.md` §5.4).
   `sage-tools-api` does not read it.
+- `events.<event-key>.teamRanking` — optional, team events only: `"inter-club"`
+  ranks each bracket by the Pampanga Inter-Club's rules (the same spec §2):
+  matchups won; two teams level by their head-to-head matchup; three or more by
+  matches won and then the point measure (`pointMeasure`) over the whole bracket,
+  two left level going to head-to-head and three still level reading **Tied**.
+  Such an event decides a matchup on matches won, as `teamScoring: "games"`
+  does, unless it sets `teamScoring` itself. Anything else is ignored with a
+  console warning on the page. The Hub and Control Center read it;
+  `sage-tools-api` does not.
 - `events.<event-key>.round2` — optional, team events only: a second round
   robin fed by the first round's bracket winners. Keyed by the Round 2 bracket's
   number, each value the Round 1 brackets whose winners play in it:
