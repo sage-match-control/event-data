@@ -129,6 +129,18 @@ This file documents the schema itself.
     follow the map's order (circle, square, triangle, diamond, star, hexagon,
     plus, upside-down triangle), so **reordering the keys changes the shapes**.
     The Hub, board and Control Center read it; `sage-tools-api` does not.
+    A team event may also add `teamLogos`: each team's logo (an inter-club
+    event's club logo), `{ "<team code>": "<image path>" }`, keyed by the
+    group-stage team code (`"A1": "assets/teams/A1.png"`). A path is relative
+    to the event's own folder (`events/<key>/`, or `events/archives/<key>/`
+    once `pagesArchived` is set, so archiving needs no edit here), or starts
+    with `/` for one from the site's root. Only letters, digits, `.`, `_`, `-`
+    and `/`, ending `.png`, `.webp`, `.jpg`, `.jpeg` or `.svg`, are used; any
+    other value is dropped with a console warning on the page. A team with a
+    logo shows it where its mark would sit, before its name (a playoff side
+    once its team is typed in), on the Hub, its walls, the board and Control
+    Center; a team in both maps shows its logo, and its colour still tints
+    its cards. `sage-tools-api` does not read it.
     A team event may also add `seedLabels`: the placeholder each playoff
     side shows until its team is typed in, `{ "<playoff side>": "<label>" }`
     (`"Br-1": "Rank 3"` reads "Rank 3 · TBD"). A side the map lacks reads
