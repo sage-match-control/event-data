@@ -252,6 +252,10 @@ This file documents the schema itself.
     `label`, and the override endpoint writes here first, then immediately
     republishes that snapshot — so a later real sync can never silently
     revert an operator's override, since it re-reads this file every time.
+  - `walls` — optional: what Control Center's Standings TV and Schedule wall cards hold the crowd screens
+    on (`PUT /v3/days/{day}/walls`, operator token only), each key optional and `"auto"` when absent:
+    `standings` (`auto`, `round1`, `round2`, `playoffs`), `standingsSelect` (`auto`, `groups`, `playoffs`), `standingsPrime` (`auto`, `eliminations`, `playoffs`) and `schedule` (`auto`, or a slot's start time `HHMM` from `0900` to `2359`). Written by those cards, not by hand. The cards' write also republishes the day's snapshot
+    with `walls` beside `isLive`, and every sync stamps it in again from here.
   - `facilities` — required array of `{ name, sheetId }`. A facility with an
     empty/missing `sheetId` is treated as "not set up yet" and skipped rather
     than fetched — useful for adding a day's entry before its spreadsheet
@@ -300,6 +304,7 @@ broken commit or crashing:
 - A day's `isLive`, if present, must be `true`, `false`, or the literal
   string `"auto"` — anything else fails validation the same as a structural
   error.
+- A day's `walls`, if present, must be an object with only the keys and values above.
 - Facility names must be unique within a day.
 - The file needs at least one event, and each event needs at least one day.
 
