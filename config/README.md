@@ -129,6 +129,18 @@ This file documents the schema itself.
     follow the map's order (circle, square, triangle, diamond, star, hexagon,
     plus, upside-down triangle), so **reordering the keys changes the shapes**.
     The Hub, board and Control Center read it; `sage-tools-api` does not.
+    A team event may also add `teamLogos`: each team's logo (an inter-club
+    event's club logo), `{ "<team code>": "<image path>" }`, keyed by the
+    group-stage team code (`"A1": "assets/teams/A1.png"`). A path is relative
+    to the event's own folder (`events/<key>/`, or `events/archives/<key>/`
+    once `pagesArchived` is set, so archiving needs no edit here), or starts
+    with `/` for one from the site's root. Only letters, digits, `.`, `_`, `-`
+    and `/`, ending `.png`, `.webp`, `.jpg`, `.jpeg` or `.svg`, are used; any
+    other value is dropped with a console warning on the page. A team with a
+    logo shows it where its mark would sit, before its name (a playoff side
+    once its team is typed in), on the Hub, its walls, the board and Control
+    Center; a team in both maps shows its logo, and its colour still tints
+    its cards. `sage-tools-api` does not read it.
     A team event may also add `seedLabels`: the placeholder each playoff
     side shows until its team is typed in, `{ "<playoff side>": "<label>" }`
     (`"Br-1": "Rank 3"` reads "Rank 3 · TBD"). A side the map lacks reads
@@ -164,6 +176,43 @@ This file documents the schema itself.
   head-to-head straight to **Tied**, skipping the head-to-head quotient. Any other
   value, or none, keeps the quotient. The Hub and Control Center read it;
   `sage-tools-api` does not.
+- `events.<event-key>.pointMeasure` — optional, team events only:
+  `"differential"` (points for minus points against) or `"quotient"` (points for
+  ÷ points against, the default). It picks which of the two the public pages
+  show beside PF and PA, and which a ranking uses where it compares points;
+  Control Center shows both. Without it an event keeps the quotient. The
+  Pampanga Inter-Club sets `"differential"`
+  (`sage-docs/docs/specs/.../pampanga-interclub-year-end-2026-spec.md` §5.4).
+  `sage-tools-api` does not read it.
+- `events.<event-key>.teamRanking` — optional, team events only: `"inter-club"`
+  ranks each bracket by the Pampanga Inter-Club's rules (the same spec §2):
+  matchups won; two teams level by their head-to-head matchup; three or more by
+  matches won and then the point measure (`pointMeasure`) over the whole bracket,
+  two left level going to head-to-head and three still level reading **Tied**.
+  Such an event decides a matchup on matches won, as `teamScoring: "games"`
+  does, unless it sets `teamScoring` itself. Anything else is ignored with a
+  console warning on the page. The Hub and Control Center read it;
+  `sage-tools-api` does not.
+- `events.<event-key>.round2` — optional, team events only: a second round
+  robin fed by the first round's bracket winners. Keyed by the Round 2 bracket's
+  number, each value the Round 1 brackets whose winners play in it:
+  `{ "1": ["A", "B", "C"], "2": ["D", "E", "F", "G"] }`. A match whose side is a
+  Round 2 slot (`RR2-A`, or `RR2-A3` once a team is typed in) belongs to the
+  Round 2 bracket that lists its slot's letter (or its typed team's Round 1
+  bracket). The schedule board colours it by that bracket (`R2-<n>` in its
+  `CAT_META`). Anything malformed is ignored with a console warning on the page.
+  `sage-tools-api` does not read it.
+- `events.<event-key>.divisions` — optional, team events only: a colour per
+  division, `{ "<division>": "<hex colour>" }`, keyed by the `division` column
+  of `STANDINGSCSV` (`"Select": "#3E5C76"`). A match of a listed division
+  carries a stripe of that colour down its left edge and a chip with the
+  division's name on the schedule board, on screen and in print; a division the
+  map lacks gets neither. A placeholder side takes its division from its slot
+  (a slot naming a bracket, `QF-1A`, takes that bracket's teams' division; a
+  slot starting with a division's initial, `SF-S1`, takes that division; on a
+  day with one division, every side has it). Only `#RGB` and `#RRGGBB` values
+  are used. Not to be confused with `display.divisions`, a standard event's
+  division labels. `sage-tools-api` does not read it.
 - `events.<event-key>.teamScoring` — optional, team events only: `"points"`
   (the default) or `"games"`. `"points"` decides a matchup on total points and
   ranks a bracket on points scored. `"games"` decides a matchup on matches won,
@@ -215,6 +264,10 @@ This file documents the schema itself.
     `label`, and the override endpoint writes here first, then immediately
     republishes that snapshot — so a later real sync can never silently
     revert an operator's override, since it re-reads this file every time.
+  - `walls` — optional: what Control Center's Standings TV and Schedule wall cards hold the crowd screens
+    on (`PUT /v3/days/{day}/walls`, operator token only), each key optional and `"auto"` when absent:
+    `standings` (`auto`, `round1`, `round2`, `playoffs`), `standingsSelect` (`auto`, `groups`, `playoffs`), `standingsPrime` (`auto`, `eliminations`, `playoffs`) and `schedule` (`auto`, or a slot's start time `HHMM` from `0900` to `2359`). Written by those cards, not by hand. The cards' write also republishes the day's snapshot
+    with `walls` beside `isLive`, and every sync stamps it in again from here.
   - `facilities` — required array of `{ name, sheetId }`. A facility with an
     empty/missing `sheetId` is treated as "not set up yet" and skipped rather
     than fetched — useful for adding a day's entry before its spreadsheet
@@ -263,6 +316,7 @@ broken commit or crashing:
 - A day's `isLive`, if present, must be `true`, `false`, or the literal
   string `"auto"` — anything else fails validation the same as a structural
   error.
+- A day's `walls`, if present, must be an object with only the keys and values above.
 - Facility names must be unique within a day.
 - The file needs at least one event, and each event needs at least one day.
 
