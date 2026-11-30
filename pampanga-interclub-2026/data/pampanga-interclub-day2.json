@@ -3,7 +3,7 @@
   "label": "Dec 6 · Select and Prime",
   "isLive": true,
   "generatedAt": "2026-11-30T13:54:05.566Z",
-  "publishedAt": "2026-11-30T16:10:27.241Z",
+  "publishedAt": "2026-11-30T16:10:41.146Z",
   "facilities": [
     {
       "name": "Pampanga Pickleball Center",
@@ -19,7 +19,7 @@
   "staleFacilities": [],
   "walls": {
     "standings": "auto",
-    "standingsSelect": "groups",
+    "standingsSelect": "playoffs",
     "standingsPrime": "auto",
     "schedule": "auto"
   }
