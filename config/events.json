@@ -531,7 +531,10 @@
               "name": "Pampanga Pickleball Center",
               "sheetId": "1Mpp6yGQqaKjziVE84SXvrWqhEA_ge5Pdm8q_MFFNYaA"
             }
-          ]
+          ],
+          "walls": {
+            "standingsSelect": "groups"
+          }
         }
       },
       "display": {
