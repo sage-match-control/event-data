@@ -521,7 +521,7 @@
         "pampanga-interclub-day2": {
           "label": "Dec 6 · Select and Prime",
           "date": "2026-12-06",
-          "isLive": "auto",
+          "isLive": true,
           "facilities": [
             {
               "name": "Pampanga Pickleball Center",
