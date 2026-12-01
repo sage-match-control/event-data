@@ -1,7 +1,7 @@
 {
   "day": "pampanga-interclub-day2",
   "label": "Dec 6 · Select and Prime",
-  "isLive": true,
+  "isLive": "auto",
   "walls": {
     "standings": "auto",
     "standingsSelect": "auto",
@@ -9,7 +9,7 @@
     "schedule": "auto"
   },
   "generatedAt": "2026-12-01T05:51:12.807Z",
-  "publishedAt": "2026-12-01T05:51:13.137Z",
+  "publishedAt": "2026-12-01T06:55:37.328Z",
   "facilities": [
     {
       "name": "Pampanga Pickleball Center",
