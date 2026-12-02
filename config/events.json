@@ -533,7 +533,7 @@
             }
           ],
           "walls": {
-            "standingsSelect": "auto",
+            "standingsSelect": "groups",
             "standingsPrime": "auto",
             "schedule": "auto"
           }
