@@ -510,7 +510,7 @@
         "pampanga-interclub-day1": {
           "label": "Dec 5 · Choice",
           "date": "2026-12-05",
-          "isLive": "auto",
+          "isLive": true,
           "facilities": [
             {
               "name": "Pampanga Pickleball Center",
