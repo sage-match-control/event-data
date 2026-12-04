@@ -518,7 +518,7 @@
             }
           ],
           "walls": {
-            "standings": "playoffs",
+            "standings": "round1",
             "schedule": "auto"
           }
         },
