@@ -518,7 +518,7 @@
             }
           ],
           "walls": {
-            "standings": "auto",
+            "standings": "round1",
             "schedule": "auto"
           }
         },
