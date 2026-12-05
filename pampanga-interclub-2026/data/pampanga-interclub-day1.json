@@ -3,13 +3,13 @@
   "label": "Dec 5 · Choice",
   "isLive": "auto",
   "walls": {
-    "standings": "auto",
+    "standings": "round1",
     "standingsSelect": "auto",
     "standingsPrime": "auto",
     "schedule": "auto"
   },
   "generatedAt": "2026-12-05T07:03:03.824Z",
-  "publishedAt": "2026-12-05T07:04:18.728Z",
+  "publishedAt": "2026-12-05T07:04:27.207Z",
   "facilities": [
     {
       "name": "Pampanga Pickleball Center",
