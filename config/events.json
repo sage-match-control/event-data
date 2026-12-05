@@ -534,7 +534,7 @@
           ],
           "walls": {
             "standingsSelect": "playoffs",
-            "standingsPrime": "auto",
+            "standingsPrime": "playoffs",
             "schedule": "auto"
           }
         }
