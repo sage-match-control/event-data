@@ -186,9 +186,23 @@ This file documents the schema itself.
   `sage-tools-api` does not read it.
 - `events.<event-key>.teamRanking` — optional, team events only: `"inter-club"`
   ranks each bracket by the Pampanga Inter-Club's rules (the same spec §2):
-  matchups won; two teams level by their head-to-head matchup; three or more by
-  matches won and then the point measure (`pointMeasure`) over the whole bracket,
-  two left level going to head-to-head and three still level reading **Tied**.
+  matchups won; two teams level by their head-to-head matchup, or, while they
+  have not met, by matches won and then the point measure (`pointMeasure`) over
+  the whole bracket; three or more by matches won and then the point measure over
+  the whole bracket, two left level going to the two-team rules and three still
+  level reading **Tied**. A bracket of the division `Select` (`STANDINGSCSV`'s
+  `division`) ranks by matches won first: two level by head-to-head (the point
+  measure while they have not met), three or more by matchups won and then the
+  point measure. A bracket of the division `Prime` ranks by matchups won; two
+  level by head-to-head if they met, then match points (3 for a win with the
+  opponent winning no match, 2 for any other win, 1 for a loss with a match won,
+  0 otherwise), then the point measure; three or more by head-to-head among them
+  if every one met every other, then match points, then the point measure, three
+  still level being the organiser's call. Prime's PF and PA leave out its XD
+  decider. A team typed into a playoff slot takes that slot's place on every
+  public table. It also turns on the Hub's Standings tabs and team summary card, and
+  Control Center's two-column Live Matches and its **Wall screens**, **Schedule
+  wall**, **Standings TV** and **Bracket progress** cards.
   Such an event decides a matchup on matches won, as `teamScoring: "games"`
   does, unless it sets `teamScoring` itself. Anything else is ignored with a
   console warning on the page. The Hub and Control Center read it;
