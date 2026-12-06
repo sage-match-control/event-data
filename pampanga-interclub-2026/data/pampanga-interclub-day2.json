@@ -6,10 +6,10 @@
     "standings": "auto",
     "standingsSelect": "groups",
     "standingsPrime": "eliminations",
-    "schedule": "1130"
+    "schedule": "auto"
   },
   "generatedAt": "2026-12-06T05:03:47.101Z",
-  "publishedAt": "2026-12-06T05:03:47.440Z",
+  "publishedAt": "2026-12-06T05:05:39.607Z",
   "facilities": [
     {
       "name": "Pampanga Pickleball Center",
