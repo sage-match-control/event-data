@@ -535,7 +535,7 @@
           "walls": {
             "standingsSelect": "groups",
             "standingsPrime": "eliminations",
-            "schedule": "1130"
+            "schedule": "auto"
           }
         }
       },
